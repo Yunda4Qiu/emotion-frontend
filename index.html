@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Sentiment</title>
+</head>
+<body>
+    <h1>Sentiment Analyzer</h1>
+
+    <input id="text" placeholder="Enter text" />
+    <button onclick="analyze()">Analyze</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function analyze() {
+            const text = document.getElementById("text").value;
+
+            const response = await fetch(
+                "https://emotion-dtk2.onrender.com/analyze?text=" + text
+            );
+
+            const data = await response.json();
+
+            document.getElementById("result").innerText =
+                "Sentiment: " + data.sentiment;
+        }
+    </script>
+</body>
+</html>
